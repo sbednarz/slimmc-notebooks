@@ -1,0 +1,21 @@
+#!/bin/bash
+set -e
+
+SLIMMC_VERSION=5.0.3
+PYSLIMMC_VERSION=5.0.1
+
+wget -q \
+  "https://github.com/sbednarz/slimmc/releases/download/slimmc-v${SLIMMC_VERSION}/slimmc-${SLIMMC_VERSION}-linux-x86_64-glibc_2.28.zip"
+
+unzip -q "slimmc-${SLIMMC_VERSION}-linux-x86_64-glibc_2.28.zip"
+
+BIN_DIR="$(dirname "$(which python)")"
+
+cp "slimmc-${SLIMMC_VERSION}-linux-x86_64-glibc_2.28/bin/slimmc" "$BIN_DIR/"
+cp "slimmc-${SLIMMC_VERSION}-linux-x86_64-glibc_2.28/bin/slimmc-summary" "$BIN_DIR/"
+chmod +x "$BIN_DIR/slimmc" "$BIN_DIR/slimmc-summary"
+
+pip install \
+  "https://github.com/sbednarz/slimmc/releases/download/pyslimmc-v${PYSLIMMC_VERSION}/pyslimmc-${PYSLIMMC_VERSION}-py3-none-any.whl"
+
+slimmc --version
